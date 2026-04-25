@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kuyashii Menu</title>
+  <style>
+    :root{--paper:#f3e8d8;--ink:#161412;--muted:#6f675f;--line:#beb2a1;--red:#8f3a2f;--deep:#2f2925}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);text-align:center;font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+    header,main{max-width:42rem;margin:auto}
+    header{padding:1rem 1rem .25rem}
+    main{padding:1.35rem 1.25rem 2.5rem}
+    .brand{display:inline-grid;grid-template-columns:auto 1fr;gap:.85rem;align-items:center;text-decoration:none;color:inherit}
+    .mark{position:relative;width:4.4rem;height:4.4rem;border-radius:50%;background:linear-gradient(var(--red) 0 48%,var(--deep) 48%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+    .mark:before,.mark:after{content:"";position:absolute;left:-.7rem;top:1.05rem;width:2.2rem;height:.16rem;background:var(--deep);transform:rotate(33deg);transform-origin:right center}
+    .mark:after{top:1.55rem;transform:rotate(24deg)}
+    .mark span{position:absolute;left:.55rem;right:.3rem;top:2.05rem;color:#e8d783;font:700 .72rem/1 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+    h1{margin:0;color:var(--red);font:900 clamp(2.6rem,13vw,5.2rem)/.85 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+    .tag{margin:.25rem 0 0;color:var(--red);font:800 clamp(1.05rem,4vw,1.7rem)/1 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+    #stick{position:sticky;top:0;z-index:2;background:var(--paper);padding:1rem 0 .2rem}
+    nav{display:flex;justify-content:center;align-items:flex-end;gap:.8rem;flex-wrap:wrap;margin:0 0 1.2rem}
+    button{background:0;border:0;color:#7a746c;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    button:focus,button:active{outline:0;box-shadow:none}
+    nav button{padding:0;font:1.55rem/1 Georgia,serif}
+    .on{color:var(--red);text-decoration:underline;text-underline-offset:.18em}
+    section{display:block}
+    [hidden]{display:none!important}
+    h2{margin:0 0 1.25rem;color:var(--red);font:900 1.6rem/1.1 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+    ul{padding:0;list-style:none;margin:0}
+    li{position:relative;margin:0 0 1.25rem;padding:0 0 1.25rem 1.1rem;border-bottom:1px solid var(--line);text-align:left}
+    section:not(#addons) li::before{content:"•";position:absolute;left:0;top:.05rem;color:var(--red);font-size:1.2rem;line-height:1}
+    strong{font-weight:800}
+    b{margin-left:.4rem;color:var(--red);font-weight:700;white-space:nowrap}
+    i{display:block;margin-top:.35rem;color:#3d3a36;font-size:1rem;font-style:italic}
+    .addons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.2rem;text-align:left;margin-top:.25rem}
+    .addons li{display:flex;justify-content:space-between;gap:.75rem;margin:0;padding:.45rem 0;border-bottom:1px solid rgba(190,178,161,.65)}
+    .addons b{margin:0;color:var(--ink)}
+    footer{margin:1.8rem auto 0;padding-top:1.2rem;color:#3d3a36;font-size:.88rem;text-transform:uppercase}
+    footer p{margin:.35rem 0}.fine{font-size:.72rem;line-height:1.35;text-transform:none;color:var(--muted)}
+    @media(max-width:420px){main{padding:1.1rem 1.75rem 2rem}header{padding:.85rem 1rem 0}body{font-size:15px}.brand{grid-template-columns:1fr;gap:.55rem}.mark{margin:auto;width:3.8rem;height:3.8rem}.mark span{top:1.8rem;font-size:.63rem}nav{flex-wrap:nowrap;gap:.45rem;align-items:flex-end}nav button{font-size:1.2rem;padding:0}.addons{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="https://kuyashiiramen.com/" aria-label="Kuyashii home">
+      <span class="mark"><span>Kuyashii</span></span>
+      <div><h1>Kuyashii</h1><p class="tag">Japanese Kitchen &amp; Bar</p></div>
+    </a>
+  </header>
+  <main>
+    <div id="stick">
+      <nav aria-label="Menu sections">
+        <button id="bsmall" class="on" onclick="show('small')">Small Plates</button>
+        <button id="bramen" onclick="show('ramen')">Ramen</button>
+        <button id="baddons" onclick="show('addons')">Add Ons</button>
+        <button id="bdessert" onclick="show('dessert')">Dessert</button>
+      </nav>
+    </div>
+
+    <section id="small">
+      <h2>Small Plates</h2>
+      <ul>
+        <li><strong>Dumplings</strong><b>$12</b><i>hand rolled ginger pork dumplings, spicy tamarind sauce, scallions</i></li>
+        <li><strong>Brussel Sprouts</strong><b>$12</b><i>savory yogurt sauce, ponzu, salsa macha, scallions</i></li>
+        <li><strong>Ribeye Fried Rice</strong><b>$15</b><i>ribeye, mushrooms, brussel sprouts, egg, thai basil cream cheese, scallions, corn</i></li>
+        <li><strong>Birria Bao Buns</strong><b>$12</b><i>braised chuck roast, steamed buns, curtido, cilantro</i></li>
+        <li><strong>Bao Buns</strong><b>$12</b><i>steamed buns, pork chashu, spicy tamarind sauce, pineapple, scallions</i></li>
+      </ul>
+    </section>
+
+    <section id="ramen" hidden>
+      <h2>Ramen &amp; Noodles</h2>
+      <ul>
+        <li><strong>Miso Tonkotsu</strong><b>$15</b><i>pork broth, pork chashu, miso tare, menma, scallions, mushrooms, naruto maki, ajitama</i></li>
+        <li><strong>Black Garlic Miso</strong><b>$15</b><i>pork broth, pork chashu, miso tare, black garlic, menma, scallions, mushrooms, naruto maki, ajitama</i></li>
+        <li><strong>Chile De Arbol Tonkotsu</strong><b>$15</b><i>pork broth, pork chashu carnitas, chile de arbol bomb, corn, scallions, salsa macha, naruto maki, ajitama</i></li>
+        <li><strong>Spicy Birria Tonkotsu</strong><b>$15</b><i>pork broth, birria, miso tare, chile de arbol bomb, hominy, cabbage, scallions, salsa macha, naruto maki, ajitama</i></li>
+        <li><strong>Miso Chicken</strong><b>$15</b><i>chicken broth, miso tare, chicken carnitas, menma, ajitama, mushrooms, naruto maki</i></li>
+        <li><strong>Spicy Miso Chicken</strong><b>$15</b><i>chicken broth, chile de arbol bomb, salsa macha, chicken carnitas, menma, ajitama, corn, naruto maki</i></li>
+        <li><strong>Ribeye Yakisoba</strong><b>$17</b><i>ribeye, broccoli, napa cabbage, yakisoba noodle, hoisin, scallions</i></li>
+      </ul>
+    </section>
+
+    <section id="addons" hidden>
+      <h2>Add Ons</h2>
+      <ul class="addons">
+        <li><span>Pork chashu</span><b>$5</b></li>
+        <li><span>Tonkotsu broth</span><b>$4</b></li>
+        <li><span>Naruto maki</span><b>$1</b></li>
+        <li><span>Pork dumpling</span><b>$3</b></li>
+        <li><span>Pork chashu carnitas</span><b>$5</b></li>
+        <li><span>Chicken broth</span><b>$4</b></li>
+        <li><span>Scallions</span><b>$1</b></li>
+        <li><span>Hominy</span><b>$2</b></li>
+        <li><span>Chicken carnitas</span><b>$4</b></li>
+        <li><span>Menma</span><b>$2</b></li>
+        <li><span>Mushrooms</span><b>$3</b></li>
+        <li><span>Yogurt</span><b>$2</b></li>
+        <li><span>Birria</span><b>$5</b></li>
+        <li><span>Ajitama</span><b>$2</b></li>
+        <li><span>Salsa macha</span><b>$2</b></li>
+        <li><span>Ice cream</span><b>$4</b></li>
+        <li><span>Garlic oil</span><b>$2</b></li>
+        <li><span>Chili bomb</span><b>$2</b></li>
+        <li><span>Curtido</span><b>$1</b></li>
+        <li><span>Fried egg</span><b>$2</b></li>
+        <li><span>Corn</span><b>$2</b></li>
+        <li><span>Ponzu</span><b>$1</b></li>
+        <li><span>Noodles</span><b>$3</b></li>
+        <li><span>Cabbage</span><b>$2</b></li>
+        <li><span>Tamarind sauce</span><b>$2</b></li>
+      </ul>
+    </section>
+
+    <section id="dessert" hidden>
+      <h2>Dessert</h2>
+      <ul>
+        <li><strong>Japanese Cake</strong><b>$15</b><i>fluffy cheesecake, vanilla ice cream, matcha, strawberries, cookie crumble</i></li>
+      </ul>
+    </section>
+
+    <footer>
+      <p><strong>Maximum 3 split checks per table</strong></p>
+      <p class="fine">Not all ingredients are listed. Please alert your server if you have any food allergies. Consuming raw or undercooked meats, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness, especially if you have certain medical conditions.</p>
+    </footer>
+  </main>
+  <script>
+    const sections=['small','ramen','addons','dessert'];
+    function show(id){sections.forEach(s=>{document.getElementById(s).hidden=s!==id;document.getElementById('b'+s).className=s===id?'on':''})}
+  </script>
+</body>
+</html>
